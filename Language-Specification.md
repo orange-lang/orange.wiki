@@ -34,11 +34,12 @@ This file may not be copied, modified, or distributed except according to the te
 		3. Arrays in Functions
 	11. Pointers
 	12. Classes 
-	13. Modules
-	14. Preprocessor Macros
-	15. Inline assembly
-	16. Exceptions
-	17. Operator overloading
+    13. Enum
+	14. Modules
+	15. Preprocessor Macros
+	16. Inline assembly
+	17. Exceptions
+	18. Operator overloading
 3. Compiler
 
 
@@ -587,7 +588,29 @@ The `Cat` constructor here is optional: it was only included to demonstrate usin
 
 This code also raises the question: are cats people too? Maybe so, but they shouldn't drink alcohol.
 
-## 2.13. Modules
+## 2.13. Enum
+
+Enums are a list of named _static_ values. 
+
+    enum _Enum Name_
+        [_NAME_ [ = _VALUE_]]+
+    end
+
+Enums must have at least one name assigned to them. You don't have to give them values; values will start at 0. Each subsequent automatically-assigned value will be equal to the previous value (automatically assigned or otherwise) + 1. 
+
+For example,
+
+    enum MyEnum
+        A           # MyEnum.A == 0 
+        B           # MyEnum.B == 1 
+        C = 5       # MyEnum.C == 5
+        D           # MyEnum.D == 6 
+        E           # MyEnum.E == 7
+    end 
+
+An enum's members can be accessed with `_ENUM NAME_._ENUM VALUE_`. For example, in the previous example, `MyEnum.A` would access `A` in `MyEnum`. 
+
+## 2.14. Modules
 
 Once your code starts getting a bit long, you'll need modules to separate code into its own pieces. You can insert `package __packageName__` in your file to indicate that it's part of a package. Then, you can use `import __packageName__` in other files to include it. See section 4.4 to know how this comes together on the compiler side. 
 
@@ -617,7 +640,7 @@ When you `export` types of a function, you're essentially forcing the generic cl
 
 This will internally create `add__uint64__uint64` and `add__double__double` as export functions. If `add` is called elsewhere in your project, exports may already be created. _A good rule of thumb is to always define your types while creating a library._ 
 
-## 2.14. Preprocessor macros
+## 2.15. Preprocessor macros
 
 There is two planned preprocessor macros for Orange: `@ifdef __CONSTANT__` and `@endif`. 
 
@@ -633,7 +656,7 @@ There is two planned preprocessor macros for Orange: `@ifdef __CONSTANT__` and `
 
 However, it should be noted that since the standard library is intended to be cross-platform, there is no real use for preprocessor macros outside from low-level development.
 
-## 2.15. Inline assembly
+## 2.16. Inline assembly
 
 Inline assembly can be accomplished with `$`. It is created with GAS syntax. For example:
 
@@ -651,7 +674,7 @@ The overall syntax is:
 
 `$ _assembly_ : clobbers`
 
-## 2.16. Exceptions
+## 2.17. Exceptions
 
 Orange has exception support, but has a dependency on the standard library. See the standard library section 3.10 for more details. 
 
@@ -679,7 +702,7 @@ You can throw an exception simply as well:
 
 `throw _your exception_`
 
-## 2.17. Operator overloading. 
+## 2.18. Operator overloading. 
 
 The following operators can be overloaded: `+`, `-`, `/`, `*`, `==`, `.`. 
 
