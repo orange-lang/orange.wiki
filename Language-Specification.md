@@ -610,6 +610,8 @@ For example,
 
 An enum's members can be accessed with `_ENUM NAME_._ENUM VALUE_`. For example, in the previous example, `MyEnum.A` would access `A` in `MyEnum`. 
 
+Enums can only have numbers that are integers; floats and doubles are not supported. 
+
 ## 2.14. Modules
 
 Once your code starts getting a bit long, you'll need modules to separate code into its own pieces. You can insert `package __packageName__` in your file to indicate that it's part of a package. Then, you can use `import __packageName__` in other files to include it. See section 4.4 to know how this comes together on the compiler side. 
