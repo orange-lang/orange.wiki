@@ -27,6 +27,7 @@ This file may not be copied, modified, or distributed except according to the te
 		1. If statement
 		2. Unless statement
 		3. Switch statement
+        4. Ternary operator
 	10. Functions
 		1. Generics
 		2. Name mangling
@@ -404,6 +405,31 @@ For an example:
         # you can picture the rest 
     end 
 
+## 2.9.4. Ternary Operator
+
+The ternary operator works exactly like it does in C:
+
+    _condition_ ? _true expression_ : _false expression_ 
+
+For example, 
+
+    a = (3 == 5) ? true : false
+
+In this example, `a` will have the value of `true` if `(3 == 5)` evaluates to `true`, otherwise `a` will have the value of false.
+
+Morphing occurs on each potential value of the ternary operator. If you were to do the following expression:
+
+    a = true ? 3 : 5.0 
+
+It would compile down to
+
+    a = true ? 3.0 : 5.0
+
+As the false component of the expression has a higher type precedence than the left, so the left side's value is morphed to match the type of the right.
+
+The types must be compatible, however. You can not mix, say, arrays and numbers.
+
+    a = true ? [0, 1, 2] : 5.03     # this is invalid! 
 
 ## 2.10. Functions 
 
