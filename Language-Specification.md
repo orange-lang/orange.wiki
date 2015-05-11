@@ -557,12 +557,12 @@ Here is an example of a class:
         protected id name, age 
 
         def canDrink()
-            return me.age >= 21
+            return this.age >= 21
         end
 
         def Person(name, age)
-            me.name = name
-            me.age = age
+            this.name = name
+            this.age = age
         end
     end
 
@@ -586,7 +586,7 @@ Note that `Cat` called `super` in its constructor; it was accessing the `super` 
 
 The `Cat` constructor here is optional: it was only included to demonstrate using the `super` class.
 
-This code also raises the question: are cats people too? Maybe so, but they shouldn't drink alcohol.
+Members can be accessed by using `this._member_` or `@_member_`. For example, in the example above, `this.name` and `@name` are equivalent. 
 
 ## 2.13. Enum
 
