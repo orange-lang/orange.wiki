@@ -534,8 +534,8 @@ As stated in the section for arrays, arrays are essentially pointers in Orange a
 ## 2.12. Classes
 
     class _className_ [from _parentClass_] [implements _interfaces_]
-    [[ [[ static ]] [[ private | public | protected ]] __variable__ ]] *
-    [[ [[ static ]] [[ private | public | protected ]] __function__ ]] *
+        [[ [[ static ]] [[ private | public | protected ]] __variable__ ]] *
+        [[ [[ static ]] [[ private | public | protected ]] __function__ ]] *
     end
 
 Classes have confusing syntax like functions, but the idea behind them is simple:
