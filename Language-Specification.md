@@ -723,7 +723,7 @@ Example:
             return Person("Some baby", 0)
         end
 
-        Person(name, age)
+        def Person(name, age)
             me.name = name
             me.age = age
         end
