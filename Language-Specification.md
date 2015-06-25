@@ -640,7 +640,7 @@ When you `export` types of a function, you're essentially forcing the generic cl
     export add(uint64, uint64)
     export add(double, double)
 
-This will internally create `add__uint64__uint64` and `add__double__double` as export functions. If `add` is called elsewhere in your project, exports may already be created. _A good rule of thumb is to always define your types while creating a library._ 
+This will export two versions of `add`, one which takes two `uint64` as parameters and another which takes two `double`s as parameters. 
 
 ## 2.15. Preprocessor macros
 
