@@ -32,6 +32,7 @@ This file may not be copied, modified, or distributed except according to the te
 		1. Generics
 		2. Name mangling
 		3. Arrays in Functions
+                4. External functions
 	11. Pointers
 	12. Classes 
     13. Enum
@@ -512,6 +513,25 @@ For example, `int*` would be `lp`. `int[5]` would be `lp`, as well. Likewise, `i
 ## 2.10.3 Arrays in Functions 
 
 Arrays in functions, whether explicitly declared as a pointer `*` or array `[]`, will be treated as pointers. This is so they can be passed by reference. The downfall to this is `sizeof` will not return the size of the array including elements inside of a function; instead of will just return the size of the pointer.
+
+## 2.10.4 External Functions
+
+Orange links against libc by default, so you can add an external reference to any C function contained in that library.
+
+`extern _return type_ _function name_(_param list_)` 
+
+When trying to access an external function, you must declare the type for each parameter. For `printf`, this means:
+
+``` 
+# OK
+extern int32 printf(char* str, ...)
+
+# BAD - Won't compile!
+extern int32 printf(s, ...)
+
+# Also bad - invalid syntax
+extern printf(char* str, ...) -> int32
+```
 
 ## 2.11. Pointers
 
