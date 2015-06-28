@@ -13,7 +13,6 @@ This file may not be copied, modified, or distributed except according to the te
 	3. Type System
 	4. Operators 		
 	5. Variables
-		1. Type morphing
 	6. Arrays
 		1. Array range
 	7. Strings
@@ -186,34 +185,15 @@ Note that `&` and `|` are bitwise operators, and `&&` and `||` are the boolean o
 
 ## 2.5. Variables
 
-A variable in orange does not need to be declared with a type, although it can. Below are the following ways to declare an integer variable `a`, giving it the value of `5`. 
+A variable in orange does not need to be declared with a type, although it can. The specific type of a variable can be omitted by replacing it with a generic `var` keyword. For example, the statements `var a = 5` and `int a = 5` are equivalent. When the `var` keyword is used, the type of the variable will be determined from its value. 
 
-1. `int a = 5`
-2. `a = 5`
-3. `a <- 5`
+The `var` keyword cannot be used to create a variable without an initial value. 
 
-Option 1 declares `a` as an `int`, and locks down `a` to remain as an integer (more on this in section `2.4.1`). Declaring `a` multiple times with option 1 will result in a compilation error.
+    # VALID 
+    int a 
 
-Option 2 will declare `a` as an integer if it doesn't exist in the current scope or any parent scope. Otherwise, it will assign the value of 5 to `a`. The type of `a` is not locked down, and is initially assigned to `int`, the type of its initial value. 
-
-Finally, option 3 will declare `a` if it doesn't exist in the current scope only (it will be declared in the current scope regardless of whether or not `a` exists in a parent scope). Like option two, the type of `a` is not locked down, and is initially assigned to the type of its initial value (an `int`). 
-
-Using `<-` will only create a variable in the current scope if it does not exist; once the variable exists, it acts exactly as a normal assign (e.g., `=`). 
-
-## 2.5.1 Type morphing 
-
-In section `2.4` I mentioned that types may or may not be "locked down." If a variable is not "locked down," its type can be promoted to one of a higher precedence. This means that `a` from section `2.4` can turn into a `double` if you do one of the following:
-
-    a = 5   # initial declaration of a. it is an unlocked int 
-    a = 5.0 
-    a += 5.0 
-    a -= 5.0
-    a *= 5.0
-    a /= 5.0
-
-To simplify, if an unlocked variable is assigned a value of a higher type precedence, that variable will morph to become the new type. 
-
-Note that type morphing happens at compiletime, not runtime. 
+    # INVALID; no value to determine type from  
+    var a
 
 ## 2.6. Arrays
 
@@ -227,7 +207,7 @@ Arrays, like in C, can be used as pointers. See section 2.11 for more informatio
 
 Similar to regular variables, arrays can morph, too: 
 
-	a = [0, 1, 2]
+	var a = [0, 1, 2]
 	a[0] += 0.5 # a should be an array of doubles now 
 
 	if a[0] >= 0.5 
@@ -261,15 +241,13 @@ There are five types of loops in Orange: `for`, `forever`, `while`, `do ... whil
 
 For example:
 
-    sum = 0
+    var sum = 0
     
-    for (i <- 0; i < 10; i++)
+    for (var i = 0; i < 10; i++)
         sum += i
     end 
 
-Will sum up all of the numbers from `0` to `10`. Notice that I used `<-` in the initializer; this is to verify that the variable `i` exists in the scope of the for loop, and is not modifying an `i` in some parent scope. 
-
-Note that the condition component of the for loop must be a boolean value. 
+Will sum up all of the numbers from `0` to `10`. Note that the condition component of the for loop must be a boolean value. 
 
 Orange also supports a single-line `for` loop where the body is placed before the `for` component:
 
@@ -277,8 +255,8 @@ Orange also supports a single-line `for` loop where the body is placed before th
 
 Or, with our example:
 
-    sum = 0
-    sum += i for (i <- 0; i < 10; i++)
+    var sum = 0
+    sum += i for (var i = 0; i < 10; i++)
 
 ## 2.8.2. Forever loops 
 
@@ -336,7 +314,7 @@ Like all if statements, the code will be conditionally executed if and only if t
 
 For example, 
 
-    a = -6
+    var a = -6
     a = -a if a < 0
 
 There are also `elif` statements, and `else` statements. Both `elif` and `else` are optional, but I'll provide the full syntax below for completing an `if...elif...else` statement:
@@ -395,7 +373,7 @@ The `switch` statement provides a few options:
 
 For an example: 
 
-    grade = 'B'
+    var grade = 'B'
 
     switch grade
         case 'A'
@@ -415,23 +393,23 @@ The ternary operator works exactly like it does in C:
 
 For example, 
 
-    a = (3 == 5) ? true : false
+    var a = (3 == 5) ? true : false
 
 In this example, `a` will have the value of `true` if `(3 == 5)` evaluates to `true`, otherwise `a` will have the value of false.
 
 Morphing occurs on each potential value of the ternary operator. If you were to do the following expression:
 
-    a = true ? 3 : 5.0 
+    var a = true ? 3 : 5.0 
 
 It would compile down to
 
-    a = true ? 3.0 : 5.0
+    var a = true ? 3.0 : 5.0
 
 As the false component of the expression has a higher type precedence than the left, so the left side's value is morphed to match the type of the right.
 
 The types must be compatible, however. You can not mix, say, arrays and numbers.
 
-    a = true ? [0, 1, 2] : 5.03     # this is invalid! 
+    var a = true ? [0, 1, 2] : 5.03     # this is invalid! 
 
 ## 2.10. Functions 
 
@@ -539,8 +517,8 @@ Orange has C-style pointer support. Using `&` on a variable will return a pointe
 
 For example:
 
-    a = 5
-    b = &a  # b has the type of (int*)
+    var a = 5
+    var b = &a  # b has the type of (int*)
     *b = 6
     # a == 6 
 
@@ -548,7 +526,7 @@ If you wanted to declare b explicitly, you could've declared it as `int* b` (or 
 
 As stated in the section for arrays, arrays are essentially pointers in Orange and can be used as such:
 
-    a = [0...5]
+    var a = [0...5]
     *a = 5 # a == [5, 1, 2, 3, 4, 5]
 
 ## 2.12. Classes
@@ -569,12 +547,12 @@ The constructor function for the class is the class' name.
 
 By default, the accessor level is `public`.
 
-When declaring a variable, a type must be given. If you do not wish to give a type and have the morphing engine figure it out, let the type be `id`.
+When declaring a variable, a type must be given. If you do not wish to give a type and have the morphing engine figure it out, let the type be `var`.
 
 Here is an example of a class:
 
     class Person
-        protected id name, age 
+        protected var name, age 
 
         def canDrink()
             return this.age >= 21
@@ -737,7 +715,7 @@ Note that with `.`, there is no `lhs` and `rhs` parameters. Instead, it's replac
 Example:
 
     class Person
-        id name, age 
+        var name, age 
 
         operator +(Person lhs, Person rhs) 
             return Person("Some baby", 0)
